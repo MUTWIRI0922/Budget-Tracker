@@ -7,7 +7,7 @@
 
         <title>@yield('title')</title>
         <style>
-            
+        
         </style>
     </head>
     <body>

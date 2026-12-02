@@ -15,15 +15,29 @@ Route::middleware('guest')->group(function () {
         return view('login');
     })->name('login');
 
-    Route::post('/login', function (Request $request) {
-    })->name('login.attempt');
-
     Route::get('/register', function () {
         return view('register');
     })->name('register');
 
-    Route::post('/register', function (Request $request) {
-    })->name('register.store');
 });
-
+Route::middleware('')->group(function(){
+    Route::get('/dashboard', function () {
+        return view('user.dashboard');
+    })->name('dashboard');
+    Route::get('/profile', function () {
+        return view('user.profile');
+    })->name('profile');
+    Route::get('/settings', function () {
+        return view('user.settings');
+    })->name('settings');
+    Route::get('/expenses', function () {
+        return view('user.expenses');
+    })->name('expenses');
+    Route::get('/budgets', function () {
+        return view('user.budgets');
+    })->name('budgets');
+    Route::get('/goals', function () {
+        return view('user.goals');
+    })->name('goals');
+});
 Route::post('/logout', function (Request $request) {})->middleware('auth')->name('logout');
