@@ -5,9 +5,6 @@
         <nav class="navbar navbar-expand-md container px-4 px-lg-0" aria-label="Main navigation">
             <a class="navbar-brand d-flex align-items-center gap-2" href="/">
                 <span class="brand-mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" role="img">
-                        <path d="M4 8.5C4 6.57 5.57 5 7.5 5h9A3.5 3.5 0 0 1 20 8.5V18a1 1 0 0 1-1 1H7a3 3 0 0 1-3-3V8.5Zm3.5 0A.5.5 0 0 0 7 9v5.5A1.5 1.5 0 0 0 8.5 16H18V8.5a1.5 1.5 0 0 0-1.5-1.5h-9a.5.5 0 0 0-.5.5h-.5Zm8 3.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/>
-                    </svg>
                 </span>
                 <span>Pennymeter</span>
             </a>
