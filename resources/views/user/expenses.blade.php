@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'My expenses - Pennymeter')
+@section('title', 'My expenses - Bajeta')
 @section('content')
 <style>
     :root {

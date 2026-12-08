@@ -2,10 +2,14 @@
     .modal {
         z-index: 10002;
     }
-
+    #expenseCategory option {
+        font-size: 0.9rem;
+    }
+    #expenseCategory option:hover {
+        background-color: #1ff111;
+    }    
     #expenseCategory option:checked {
-        background-color: #00ff99;
-        color: #173828;
+        background-color: #1ff111;
     }
 </style>
 <div class="modal fade" id="addExpenseModal" tabindex="-1" aria-labelledby="addExpenseModalLabel" aria-hidden="true">

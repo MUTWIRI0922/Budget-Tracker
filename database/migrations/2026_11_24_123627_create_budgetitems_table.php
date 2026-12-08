@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('budgetitems', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->decimal('amount', 10, 2);
+            $table->string('category');
+            $table->foreignId('budget_id')->constrained('budgets')->onDelete('cascade');
             $table->timestamps();
         });
     }

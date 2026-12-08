@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Log in - Pennymeter')
+@section('title', 'Log in - Bajeta')
 @section('content')
 <main class="auth-page row p-3">
     <section class="auth-panel col-12 " aria-label="Log in">
@@ -9,7 +9,7 @@
                     <path d="M4 8.5C4 6.57 5.57 5 7.5 5h9A3.5 3.5 0 0 1 20 8.5V18a1 1 0 0 1-1 1H7a3 3 0 0 1-3-3V8.5Zm3.5 0A.5.5 0 0 0 7 9v5.5A1.5 1.5 0 0 0 8.5 16H18V8.5a1.5 1.5 0 0 0-1.5-1.5h-9a.5.5 0 0 0-.5.5h-.5Zm8 3.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z" />
                 </svg>
             </span>
-            <span>Pennymeter</span>
+            <span>Bajeta</span>
         </a>
 
         <div class="auth-card">
@@ -25,7 +25,7 @@
             </div>
             @endif
 
-            <form method="POST" action="">
+            <form method="POST" action="{{ route('login') }}">
                 @csrf
 
                 <div class="mb-3">
@@ -57,11 +57,11 @@
                 <button type="submit" class="btn btn-success auth-submit">Log in</button>
             </form>
 
-            <p class="auth-switch">New to Pennymeter? <a class="auth-link" href="{{ route('register') }}">Create an account</a></p>
+            <p class="auth-switch">New to Bajeta? <a class="auth-link" href="{{ route('register') }}">Create an account</a></p>
         </div>
     </section>
 
-    <aside class="auth-aside col-12 " aria-label="Pennymeter benefits">
+    <aside class="auth-aside col-12 " aria-label="Bajeta benefits">
         <div class="auth-aside-inner">
             <span class="aside-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24">

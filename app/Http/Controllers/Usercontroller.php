@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Support\Facades\Auth;
+use App\Models\users;
 
 class Usercontroller extends Controller
 {
@@ -19,7 +22,7 @@ class Usercontroller extends Controller
      */
     public function create()
     {
-        //
+        
     }
 
     /**
@@ -28,8 +31,26 @@ class Usercontroller extends Controller
     public function store(Request $request)
     {
         //
-    }
+        //capture registration data and store in database
+        $userData = request()->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+        try {
+            $user = users::create([
+                'name' => $userData['name'],
+                'email' => $userData['email'],
+                'password' => bcrypt($userData['password']),
+            ]);
+            //email verification link
+            event(new Registered($user));
+            return redirect()->route('verification.notice')->with('success', 'Registration successful! Please check your email to verify your account.');
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'User registration failed', 'error' => $e->getMessage()], 500);
+        }
 
+    }
     /**
      * Display the specified resource.
      */
@@ -60,5 +81,17 @@ class Usercontroller extends Controller
     public function destroy(string $id)
     {
         //
+    }
+    //login function
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
+        if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+            return redirect()->intended('/dashboard');
+        }
     }
 }

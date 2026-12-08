@@ -39,18 +39,12 @@ body {
 }
 
 .brand-mark {
-    display: grid;
-    width: 38px;
-    height: 38px;
-    place-items: center;
+    width: 120px;
+    height: 90px;
+    margin-top: -90px;
     border-radius: 10px;
-    background: #198754;
 }
 
-.brand-mark svg {
-    width: 21px;
-    fill: #fff;
-}
 
 .nav-link {
     color: #5d6862;

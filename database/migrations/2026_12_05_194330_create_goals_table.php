@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('goals', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->enum('type', ['short-term','medium-term','long-term']);
+            $table->decimal('target_amount', 10, 2);
+            $table->date('target_date');
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->timestamps();
         });
     }

@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Create account - Pennymeter')
+@section('title', 'Create account - Bajeta')
 @section('content')
 <main class="auth-page">
     <section class="auth-panel" aria-label="Create account">
@@ -9,7 +9,7 @@
                     <path d="M4 8.5C4 6.57 5.57 5 7.5 5h9A3.5 3.5 0 0 1 20 8.5V18a1 1 0 0 1-1 1H7a3 3 0 0 1-3-3V8.5Zm3.5 0A.5.5 0 0 0 7 9v5.5A1.5 1.5 0 0 0 8.5 16H18V8.5a1.5 1.5 0 0 0-1.5-1.5h-9a.5.5 0 0 0-.5.5h-.5Zm8 3.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z" />
                 </svg>
             </span>
-            <span>Pennymeter</span>
+            <span>Bajeta</span>
         </a>
 
         <div class="auth-card register-card">
@@ -25,7 +25,7 @@
             </div>
             @endif
 
-            <form method="POST" action="">
+            <form method="POST" action="{{ route('users.store') }}">
                 @csrf
 
                 <div class="mb-3">
@@ -77,7 +77,7 @@
         </div>
     </section>
 
-    <aside class="auth-aside" aria-label="Pennymeter benefits">
+    <aside class="auth-aside" aria-label="Bajeta benefits">
         <div class="auth-aside-inner">
             <span class="aside-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -88,7 +88,7 @@
             <p>Create realistic budgets, watch your progress, and make confident decisions with your money.</p>
             <div class="aside-quote">
                 <span class="quote-mark">“</span>
-                <p>Pennymeter made my monthly budget feel simple instead of stressful.</p>
+                <p>Bajeta made my monthly budget feel simple instead of stressful.</p>
                 <strong>Alex M.</strong>
             </div>
         </div>

@@ -1,12 +1,12 @@
 @extends('layouts.app')
-@section('title', 'Pennymeter - Budget Tracker')
+@section('title', 'Bajeta- Budget and Expenses Tracker')
 @section('content')
     <header class="site-header">
         <nav class="navbar navbar-expand-md container px-4 px-lg-0" aria-label="Main navigation">
             <a class="navbar-brand d-flex align-items-center gap-2" href="/">
                 <span class="brand-mark" aria-hidden="true">
+                    <img src="{{asset('images/Bajeta full identity.svg')}}" alt="" srcset="">
                 </span>
-                <span>Pennymeter</span>
             </a>
             <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>

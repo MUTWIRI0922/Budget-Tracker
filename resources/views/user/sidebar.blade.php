@@ -18,30 +18,26 @@
                 text-decoration: none;
             }
 
-            .dashboard-brand {
-                gap: 10px;
-                color: var(--green-dark);
-                font-size: 1.22rem;
-                font-weight: 800;
-            }
-
             .dashboard-brand:hover {
                 color: var(--green-dark);
             }
 
             .brand-mark {
                 display: grid;
-                width: 38px;
-                height: 38px;
+                width: 100px;
+                height: 86px;
                 place-items: center;
                 border-radius: 9px;
-                background: var(--green);
+                margin-top: -60px;
             }
 
-            .brand-mark svg {
-                width: 21px;
-                fill: #fff;
+            .brand-mark img {
+                display: block;
+                /* width: 100%;
+                height: 100%; */
+                object-fit: contain;
             }
+
 
             .sidebar-nav {
                 display: grid;
@@ -163,8 +159,9 @@
         </style>
         <aside class="dashboard-sidebar" aria-label="Dashboard navigation">
             <a class="dashboard-brand" href="{{ route('dashboard') }}">
-                <span class="brand-mark" aria-hidden="true"></span>
-                <span>Pennymeter</span>
+                <span class="brand-mark" aria-hidden="true">
+                    <img src="{{asset('images/Bajeta full identity.svg')}}" alt="" srcset="">
+                </span> 
             </a>
 
             <nav class="sidebar-nav">

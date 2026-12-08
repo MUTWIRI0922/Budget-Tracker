@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('budgets', function (Blueprint $table) {
             $table->id();
+            $table->string('budget_code')->unique();
+            $table->date('start_date');
+            $table->date('end_date');
+            $table->decimal('amount', 10, 2);
+            $table->enum('status', ['active', 'inactive'])->default('active');
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->timestamps();
         });
     }
