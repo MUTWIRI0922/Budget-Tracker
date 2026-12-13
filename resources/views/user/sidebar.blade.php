@@ -161,7 +161,7 @@
             <a class="dashboard-brand" href="{{ route('dashboard') }}">
                 <span class="brand-mark" aria-hidden="true">
                     <img src="{{asset('images/Bajeta full identity.svg')}}" alt="" srcset="">
-                </span> 
+                </span>
             </a>
 
             <nav class="sidebar-nav">
@@ -179,3 +179,9 @@
                 </div>
             </div>
         </aside>
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+            <a class="active" href="{{ route('dashboard') }}" aria-label="Overview"><i class="bi bi-house-door"></i></a>
+            <a href="{{ route('expenses') }}" aria-label="Expenses"><i class="bi bi-currency-dollar"></i></a>
+            <a href="{{ route('budgets') }}" aria-label="Budgets"><i class="bi bi-wallet"></i></a>
+            <a href="{{ route('profile') }}" aria-label="Profile"><i class="bi bi-person"></i></a>
+        </nav>

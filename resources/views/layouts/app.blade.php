@@ -15,12 +15,7 @@
 <body>
     @yield('content')
 
-    <nav class="mobile-nav" aria-label="Mobile navigation">
-        <a class="active" href="{{ route('dashboard') }}" aria-label="Overview"><i class="bi bi-house-door"></i></a>
-        <a href="{{ route('expenses') }}" aria-label="Expenses"><i class="bi bi-currency-dollar"></i></a>
-        <a href="{{ route('budgets') }}" aria-label="Budgets"><i class="bi bi-wallet"></i></a>
-        <a href="{{ route('profile') }}" aria-label="Profile"><i class="bi bi-person"></i></a>
-    </nav>
+
 </body>
 
 </html>

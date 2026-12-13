@@ -1,0 +1,139 @@
+name: Laravel CI & FTP Deployment
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  # -------------------------------------------------------------
+  # 1. CONTINUOUS INTEGRATION (CI)
+  # -------------------------------------------------------------
+  ci:
+    name: Build & Test
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: testing
+          MYSQL_ALLOW_EMPTY_PASSWORD: yes
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: 'npm'
+
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.5.12'
+        extensions: mbstring, dom, fileinfo, mysql, gd, curl, pdo, bcmath, intl
+        coverage: none
+        tools: composer
+      env:
+        composer-cache: true
+
+
+
+    - name: Install PHP Dependencies
+      run: composer install --prefer-dist --no-interaction --no-progress
+
+    - name: Security Vulnerability Audit
+      run: composer audit
+      continue-on-error: true
+
+    - name: Check Code Style (Laravel Pint)
+      run: vendor/bin/pint --test
+
+    - name: Install & Build Frontend Assets
+      run: |
+        npm ci
+        npm run build
+
+    # - name: Run Static Analysis (Larastan)
+    #   run: vendor/bin/phpstan analyse
+
+    # - name: Run Tests
+    #   env:
+    #     DB_CONNECTION: mysql
+    #     DB_HOST: 127.0.0.1
+    #     DB_PORT: 3306
+    #     DB_DATABASE: testing
+    #     DB_USERNAME: root
+    #     DB_PASSWORD: ''
+    #   run: |
+    #     cp .env.example .env
+    #     php artisan key:generate
+    #     php artisan migrate --force
+    #     php artisan test
+
+  # -------------------------------------------------------------
+  # 2. CONTINUOUS DEPLOYMENT (CD via FTP)
+  # -------------------------------------------------------------
+  cd:
+    name: Deploy to FTP Server
+    needs: ci
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.5.12'
+        extensions: mbstring, dom, fileinfo, mysql, gd, curl, pdo, bcmath, intl
+        coverage: none
+
+    - name: Install Production PHP Dependencies
+      run: composer install --no-dev --optimize-autoloader --no-interaction
+
+    - name: Build Frontend Production Assets
+      run: |
+        npm ci
+        npm run build
+
+    - name: Clean unnecessary files before upload
+      run: |
+        rm -rf node_modules
+        rm -rf tests
+        rm -rf .git
+        rm -rf .github
+
+    - name: Sync Files via FTP
+      uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      with:
+        server: ${{ secrets.FTP_SERVER }}
+        username: ${{ secrets.FTP_USERNAME }}
+        password: ${{ secrets.FTP_PASSWORD }}
+        protocol: ftps
+        timeout: 120000
+        port: 21
+        log-level: verbose
+        state-name: .ftp-deploy-sync-state.json
+        exclude: |
+          **/.git*
+          **/.git*/**
+          **/.env
+          **/public/storage
+          **/storage/framework/cache/data/**
+          **/storage/framework/sessions/**
+          **/storage/logs/**
