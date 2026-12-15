@@ -29,7 +29,7 @@
                 <div class="mb-3">
                     <label class="form-label" for="name">Full name</label>
                     <input id="name" name="name" type="text" class="form-control auth-input @error('name') is-invalid @enderror"
-                        value="{{ old('name') }}" placeholder="Alex Mutwiri" autocomplete="name" required autofocus>
+                        value="{{ old('name') }}" placeholder="Full name" autocomplete="name" required autofocus>
                     @error('name')
                     <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
@@ -87,7 +87,7 @@
             <div class="aside-quote">
                 <span class="quote-mark">“</span>
                 <p>Bajeta made my monthly budget feel simple instead of stressful.</p>
-                <strong>Alex M.</strong>
+                <strong>Anonymous user.</strong>
             </div>
         </div>
     </aside>
