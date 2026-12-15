@@ -34,12 +34,12 @@
                             <a href="/register" class="btn btn-success btn-lg hero-button">Start for free</a>
                             <a href="#how-it-works" class="btn btn-outline-success btn-lg hero-button">See how it works</a>
                         </div>
-                        <div class="trust-row">
+                        <!-- <div class="trust-row">
                             <div class="avatar-stack" aria-hidden="true">
                                 <span>AM</span><span>JO</span><span>KS</span>
                             </div>
                             <p><strong>Join 12,000+</strong><br>people building healthier budgets</p>
-                        </div>
+                        </div> -->
                     </div>
 
                     <div class="col-lg-6">
