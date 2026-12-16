@@ -75,13 +75,11 @@
 
                             <div class="floating-card expense-card">
                                 <span class="floating-icon">
-                                    <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5.5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                                 </span>
                                 <div><small>Expense</small><strong>KShs. 124.50</strong></div>
                             </div>
                             <div class="floating-card saved-card">
                                 <span class="floating-icon">
-                                    <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-8-4v8m4-4H8"/></svg>
                                 </span>
                                 <div><small>Saved this month</small><strong>KShs. 860.00</strong></div>
                             </div>

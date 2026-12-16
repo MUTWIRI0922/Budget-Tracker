@@ -78,9 +78,7 @@
     <aside class="auth-aside" aria-label="Bajeta benefits">
         <div class="auth-aside-inner">
             <span class="aside-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                    <path d="M20 7 10 17l-5-5" />
-                </svg>
+
             </span>
             <h2>Small steps. Better habits.</h2>
             <p>Create realistic budgets, watch your progress, and make confident decisions with your money.</p>
