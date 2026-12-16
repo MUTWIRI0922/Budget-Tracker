@@ -570,6 +570,74 @@ body {
     font-size: 0.86rem;
 }
 
+.verification-card {
+    max-width: 460px;
+}
+
+.verification-icon {
+    display: grid;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 24px;
+    place-items: center;
+    border-radius: 50%;
+    background: #edf7f2;
+}
+
+.verification-icon svg {
+    width: 30px;
+    fill: none;
+    stroke: #198754;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.verification-heading {
+    margin-bottom: 22px;
+}
+
+.verification-heading p strong {
+    color: #173828;
+    overflow-wrap: anywhere;
+}
+
+.success-alert {
+    margin-bottom: 22px;
+    border-left-color: #198754;
+}
+
+.verification-note {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-bottom: 18px;
+    padding: 16px 18px;
+    border: 1px solid #edf1ee;
+    border-radius: 8px;
+    background: #fafcfb;
+}
+
+.verification-note strong {
+    color: #394841;
+    font-size: 0.86rem;
+}
+
+.verification-note span {
+    color: #748179;
+    font-size: 0.84rem;
+}
+
+.verification-switch {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.verification-switch button {
+    border: 0;
+    background: transparent;
+}
+
 .auth-aside {
     min-height: 100vh;
     display: grid;

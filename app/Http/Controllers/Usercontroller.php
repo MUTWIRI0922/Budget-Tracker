@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Auth;
+
 use App\Models\users;
 
 class Usercontroller extends Controller
@@ -43,7 +44,9 @@ class Usercontroller extends Controller
                 'email' => $userData['email'],
                 'password' => bcrypt($userData['password']),
             ]);
-            //email verification link
+            Auth::login($user);
+            $request->session()->regenerate();
+
             event(new Registered($user));
             return redirect()->route('verification.notice')->with('success', 'Registration successful! Please check your email to verify your account.');
         } catch (\Exception $e) {
@@ -90,8 +93,25 @@ class Usercontroller extends Controller
             'password' => 'required',
         ]);
         if (Auth::attempt($credentials)) {
+            if (!Auth::user()->hasVerifiedEmail()) {
+                Auth::logout();
+                $request->session()->regenerateToken();
+
+                return back()->withErrors([
+                    'email' => 'Please verify your email address before logging in.',
+                ])->onlyInput('email');
+            }
+
             $request->session()->regenerate();
             return redirect()->intended('/dashboard');
         }
+
+        return back()->withErrors([
+            'email' => 'The provided credentials are incorrect.',
+        ])->onlyInput('email');
+
+        return back()->withErrors([
+            'email' => 'The provided credentials are incorrect.',
+        ])->onlyInput('email');
     }
 }

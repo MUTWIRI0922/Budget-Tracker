@@ -44,9 +44,9 @@ Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $requ
 Route::post('/email/verification-notification', function (Request $request) {
     $request->user()->sendEmailVerificationNotification();
 
-    return back()->with('message', 'Verification link sent!');
+    return back()->with('resent', true);
 })->middleware(['auth', 'throttle:6,1'])->name('verification.send');
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', function () {
         return view('user.dashboard');
     })->name('dashboard');
@@ -66,4 +66,10 @@ Route::middleware('auth')->group(function () {
         return view('user.goals');
     })->name('goals');
 });
-Route::post('/logout', function (Request $request) {})->middleware('auth')->name('logout');
+Route::post('/logout', function (Request $request) {
+    Auth::logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return redirect()->route('login');
+})->middleware('auth')->name('logout');

@@ -29,6 +29,24 @@ class UserRegistrationTest extends TestCase
 
     public function test_login_uses_the_registered_user_model(): void
     {
+        $user = users::create([
+            'name' => 'Taylor Example',
+            'email' => 'taylor@example.com',
+            'password' => bcrypt('password123'),
+        ]);
+        $user->forceFill(['email_verified_at' => now()])->save();
+
+        $response = $this->post(route('login'), [
+            'email' => 'taylor@example.com',
+            'password' => 'password123',
+        ]);
+
+        $response->assertRedirect('/dashboard');
+        $this->assertAuthenticated();
+    }
+
+    public function test_unverified_user_cannot_log_in(): void
+    {
         users::create([
             'name' => 'Taylor Example',
             'email' => 'taylor@example.com',
@@ -40,7 +58,7 @@ class UserRegistrationTest extends TestCase
             'password' => 'password123',
         ]);
 
-        $response->assertRedirect('/dashboard');
-        $this->assertAuthenticated();
+        $response->assertSessionHasErrors('email');
+        $this->assertGuest();
     }
 }
