@@ -17,10 +17,8 @@
                 <p>Pick up where you left off and keep your budget moving.</p>
             </div>
 
-            @if ($errors->any())
-            <div class="alert alert-danger auth-alert" role="alert">
-                {{ $errors->first() }}
-            </div>
+            @if(session('error'))
+            <div class="alert alert-danger">{{ session('error') }}</div>
             @endif
 
             <form method="POST" action="{{ route('login') }}">

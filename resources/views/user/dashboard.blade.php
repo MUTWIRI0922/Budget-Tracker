@@ -505,8 +505,8 @@
     <main class="dashboard-main">
         <header class="dashboard-header">
             <div>
-                <span class="dashboard-date">Wednesday, December 2</span>
-                <h1>Good morning, Alex</h1>
+                <span class="dashboard-date">{{ \Carbon\Carbon::now()->format('F j, Y') }}</span>
+                <h1>Good morning, {{ Auth::user()->name }}</h1>
             </div>
             <div class="header-actions">
                 <a href="" class="btn btn-success btn-sm"><i class="bi bi-bell"></i></a>
@@ -593,24 +593,18 @@
                     <h2>Recent expenses</h2><a href="#">See all</a>
                 </div>
                 <div class="transaction-list">
-                    <div class="transaction"><span class="transaction-icon"><svg viewBox="0 0 24 24">
-                                <path d="M4 7h16v13H4zM4 10h16M8 14h3" />
-                            </svg></span>
+                    <div class="transaction"><span class="transaction-icon">
+
+                        </span>
                         <div class="transaction-name"><strong>Naivas Supermarket</strong><span>Today, 10:24 AM</span></div><span class="transaction-category">Groceries</span><span class="transaction-amount">- KSh 2,840</span>
                     </div>
-                    <div class="transaction"><span class="transaction-icon"><svg viewBox="0 0 24 24">
-                                <path d="M3 10h18M5 10v8m4-8v8m6-8v8m4-8v8M3 20h18M12 3l9 5H3l9-5Z" />
-                            </svg></span>
+                    <div class="transaction"><span class="transaction-icon"></span>
                         <div class="transaction-name"><strong>Salary payment</strong><span>December 1, 8:00 AM</span></div><span class="transaction-category">Income</span><span class="transaction-amount">+ KSh 45,000</span>
                     </div>
-                    <div class="transaction"><span class="transaction-icon"><svg viewBox="0 0 24 24">
-                                <path d="M7 18h10M6 14h12l-1-7H7l-1 7Zm2 4h8M9 7V4h6v3" />
-                            </svg></span>
+                    <div class="transaction"><span class="transaction-icon"></span>
                         <div class="transaction-name"><strong>Java House</strong><span>November 30, 7:42 PM</span></div><span class="transaction-category">Dining</span><span class="transaction-amount">- KSh 1,240</span>
                     </div>
-                    <div class="transaction"><span class="transaction-icon"><svg viewBox="0 0 24 24">
-                                <path d="M5 16h14l-2-6H7l-2 6Zm3 4h8M8 10l2-4h4l2 4M8 16v4m8-4v4" />
-                            </svg></span>
+                    <div class="transaction"><span class="transaction-icon"></span>
                         <div class="transaction-name"><strong>Uber</strong><span>November 30, 5:18 PM</span></div><span class="transaction-category">Transport</span><span class="transaction-amount">- KSh 680</span>
                     </div>
                 </div>

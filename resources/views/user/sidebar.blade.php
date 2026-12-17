@@ -169,13 +169,15 @@
                 <a class="sidebar-link" href="{{ route('expenses') }}" title="Transactions"><i class="bi bi-currency-dollar"></i><span>Expenses</span></a>
                 <a class="sidebar-link" href="{{ route('budgets') }}" title="Budgets"><i class="bi bi-wallet"></i><span>Budgets</span></a>
                 <a class="sidebar-link" href="{{ route('goals') }}" title="Goals"><i class="bi bi-bullseye"></i><span>Goals</span></a>
+                <a class="sidebar-link" href="{{ route('logout') }}" title="Logout"><i class="bi bi-box-arrow-right"></i><span>Logout</span>
+            </a>
             </nav>
 
             <div class="sidebar-bottom">
                 <a class="sidebar-link" href="{{ route('settings') }}" title="Settings"><span>Settings</span></a>
                 <div class="profile-row">
                     <span class="profile-avatar">AM</span>
-                    <div class="profile-meta"><strong>Alex Mutwiri</strong><span>Personal account</span></div>
+                    <div class="profile-meta"><strong>{{ Auth::user()->name }}</strong><span>Personal account</span></div>
                 </div>
             </div>
         </aside>

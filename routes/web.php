@@ -39,7 +39,7 @@ Route::get('/email/verify', function () {
 })->middleware('auth')->name('verification.notice');
 Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
     $request->fulfill();
-    return redirect('/');
+    return redirect()->route('login')->with('success', 'Your email has been verified. You can now log in.');
 })->middleware(['auth', 'signed'])->name('verification.verify');
 Route::post('/email/verification-notification', function (Request $request) {
     $request->user()->sendEmailVerificationNotification();
@@ -66,7 +66,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return view('user.goals');
     })->name('goals');
 });
-Route::post('/logout', function (Request $request) {
+Route::get('/logout', function (Request $request) {
     Auth::logout();
     $request->session()->invalidate();
     $request->session()->regenerateToken();

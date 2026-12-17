@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 use App\Models\users;
 
@@ -92,26 +93,22 @@ class Usercontroller extends Controller
             'email' => 'required|email',
             'password' => 'required',
         ]);
-        if (Auth::attempt($credentials)) {
-            if (!Auth::user()->hasVerifiedEmail()) {
-                Auth::logout();
-                $request->session()->regenerateToken();
+        $user = users::where('email',$credentials['email'])->first();
 
-                return back()->withErrors([
-                    'email' => 'Please verify your email address before logging in.',
-                ])->onlyInput('email');
+        if($user) {
+            if ($user->hasVerifiedEmail() && Hash::check($credentials['password'], $user->password)) {
+                Auth::login($user);
+                $request->session()->regenerate();
+
+                return view('user.dashboard')->with('success', 'You are logged in!');
+            } elseif (!$user->hasVerifiedEmail()) {
+                return back()->with('error', 'Please verify your email address before logging in.')->onlyInput('email');
+            } elseif (!Hash::check($credentials['password'], $user->password)) {
+                return back()->with('error', 'The provided credentials are incorrect.')->onlyInput('email');
             }
-
-            $request->session()->regenerate();
-            return redirect()->intended('/dashboard');
+        } else {
+            return back()->with('error', 'The user of the provided credentials could not be found. Kindly check the details and try again.')->onlyInput('email');
         }
 
-        return back()->withErrors([
-            'email' => 'The provided credentials are incorrect.',
-        ])->onlyInput('email');
-
-        return back()->withErrors([
-            'email' => 'The provided credentials are incorrect.',
-        ])->onlyInput('email');
     }
 }
